@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brigade Scientifique de Sunagakure — Parchemins</title>
+<style>
+  :root{
+    --sand-0:#f6efdd;
+    --sand-1:#ecdfbe;
+    --sand-2:#d8c496;
+    --sand-3:#b89a63;
+    --sand-4:#8c6d42;
+    --ink:#4a3826;
+    --ink-soft:#6b5640;
+    --gold:#b9862f;
+    --gold-deep:#8a5f1f;
+    --stamp-red:#a8402f;
+    --green:#5c7a4a;
+    --blue:#4a6b7a;
+    --violet:#6a5a8a;
+    --shadow: 0 18px 45px rgba(74,56,38,0.28);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Iowan Old Style","Palatino Linotype", Georgia, serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 15% 0%, rgba(184,154,99,0.35), transparent 45%),
+      radial-gradient(circle at 85% 100%, rgba(184,154,99,0.30), transparent 50%),
+      linear-gradient(160deg, #c8ab72, #a9895a 55%, #8c6d42);
+    background-attachment:fixed;
+  }
+  a{color:inherit;}
+  img{max-width:100%;}
+
+  /* ===== NAV ===== */
+  .topnav{
+    position:sticky; top:0; z-index:50;
+    background: linear-gradient(180deg, #4a3826, #3a2c1c);
+    color:var(--sand-0);
+    box-shadow:0 4px 14px rgba(0,0,0,.25);
+  }
+  .topnav-inner{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 22px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-size:16px; letter-spacing:.03em; text-decoration:none; color:var(--sand-0); }
+  .brand .glyph{
+    width:34px; height:34px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--gold), var(--gold-deep));
+    display:flex; align-items:center; justify-content:center; font-size:17px;
+  }
+  .menu-toggle{
+    display:none; background:none; border:1px solid rgba(246,239,221,.4); color:var(--sand-0);
+    padding:6px 10px; border-radius:4px; font-size:18px; cursor:pointer;
+  }
+  .navgroups{ display:flex; gap:22px; flex-wrap:wrap; font-size:13px; }
+  .navgroup{ position:relative; }
+  .navgroup > span{ display:block; padding:6px 0; opacity:.75; letter-spacing:.08em; text-transform:uppercase; font-size:11px; }
+  .navgroup ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px; }
+  .navgroup a{ text-decoration:none; font-size:13px; color:var(--sand-1); opacity:.9; }
+  .navgroup a:hover{ color:var(--gold); opacity:1; }
+
+  @media (max-width:960px){
+    .navgroups{ display:none; flex-direction:column; width:100%; padding-bottom:14px; }
+    .navgroups.open{ display:flex; }
+    .menu-toggle{ display:block; }
+    .topnav-inner{ flex-wrap:wrap; }
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    max-width:1180px; margin:0 auto; padding: 70px 24px 40px;
+    text-align:center; color:#fff8ec;
+  }
+  .hero .kanji-row{ font-size:15px; letter-spacing:.5em; opacity:.85; margin-bottom:14px; }
+  .hero h1{ font-size:clamp(32px,5vw,52px); margin:0 0 6px; text-shadow:0 4px 18px rgba(0,0,0,.25); }
+  .hero .sub{ font-size:15px; opacity:.9; margin:0 0 22px; letter-spacing:.05em;}
+  .hero p.lead{
+    max-width:720px; margin:0 auto 26px; font-size:15.5px; line-height:1.7; opacity:.95;
+  }
+  .hero .cta{
+    display:inline-block; padding:12px 26px; border-radius:30px;
+    background:linear-gradient(180deg, var(--gold), var(--gold-deep));
+    color:#fff8ec; text-decoration:none; font-size:14px; letter-spacing:.05em;
+    box-shadow:0 10px 22px rgba(0,0,0,.25);
+  }
+  .hero .divisions{ margin-top:34px; display:flex; justify-content:center; gap:30px; font-size:13px; opacity:.9; }
+  .hero .divisions b{ display:block; font-size:22px; }
+
+  /* ===== ARCHIVE GRID ===== */
+  .archives{ max-width:1180px; margin:0 auto; padding: 10px 24px 60px; }
+  .archives h2{ text-align:center; color:#fff8ec; font-size:22px; margin-bottom:6px; text-shadow:0 2px 10px rgba(0,0,0,.2);}
+  .archives .hint{ text-align:center; color:#fff3e0; opacity:.85; font-size:13px; margin-bottom:34px; }
+  .category-block{ margin-bottom:36px; }
+  .category-block h3{
+    color:#fff8ec; font-size:13px; letter-spacing:.18em; text-transform:uppercase;
+    display:flex; align-items:center; gap:8px; margin-bottom:14px; opacity:.9;
+  }
+  .card-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
+  .arc-card{
+    background:var(--sand-0); border-radius:8px; padding:18px 20px; text-decoration:none; color:var(--ink);
+    border:1px solid rgba(138,95,31,.3); box-shadow:0 8px 18px rgba(0,0,0,.15);
+    display:flex; flex-direction:column; gap:8px; transition:transform .15s ease;
+  }
+  .arc-card:hover{ transform:translateY(-3px); }
+  .arc-card .glyph{ font-size:20px; color:var(--gold-deep); }
+  .arc-card .t{ font-size:14.5px; font-weight:600; }
+  .arc-card .d{ font-size:12.5px; color:var(--ink-soft); }
+  .arc-card .go{ margin-top:auto; font-size:11.5px; letter-spacing:.05em; color:var(--gold-deep); text-transform:uppercase; }
+
+  /* ===== SCROLL / SECTION CARD ===== */
+  .section-wrap{ max-width:900px; margin:0 auto; padding: 0 20px 60px; }
+  .scroll{
+    position:relative;
+    background:
+      repeating-linear-gradient(0deg, rgba(184,154,99,0.05) 0px, rgba(184,154,99,0.05) 2px, transparent 2px, transparent 4px),
+      radial-gradient(ellipse at top left, rgba(255,255,255,0.25), transparent 55%),
+      var(--sand-0);
+    border-radius:6px;
+    box-shadow: var(--shadow);
+    border:1px solid rgba(138,95,31,0.35);
+    margin-bottom:46px;
+    overflow:hidden;
+    scroll-margin-top:90px;
+  }
+  .scroll::before, .scroll::after{
+    content:""; position:absolute; left:0; right:0; height:22px;
+    background:linear-gradient(180deg, var(--sand-3), var(--sand-2));
+    box-shadow:inset 0 -2px 6px rgba(74,56,38,.25);
+  }
+  .scroll::before{ top:0; } .scroll::after{ bottom:0; }
+  .kanji-mark{
+    position:absolute; top:24px; left:30px; width:56px; height:56px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--gold), var(--gold-deep));
+    color:#fbead9; display:flex; align-items:center; justify-content:center; font-size:28px;
+    box-shadow:0 6px 14px rgba(74,56,38,.4), inset 0 0 0 2px rgba(251,234,217,.35); z-index:2;
+  }
+  .rank-tag{
+    position:absolute; top:30px; right:30px; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-soft); opacity:.75; text-align:right; z-index:2;
+  }
+  .rank-tag span{ display:block; }
+  .scroll-head{ position:relative; padding:64px 46px 26px; text-align:center; border-bottom:1px dashed rgba(138,95,31,.4); }
+  .scroll-head .eyebrow{ font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-deep); margin:0 0 8px; }
+  .scroll-head h2{ margin:0; font-size:clamp(24px,3.4vw,32px); }
+  .scroll-head .subtitle{ margin:8px 0 0; font-style:italic; color:var(--ink-soft); font-size:14px; }
+  .scroll-body{ padding:32px 46px 40px; }
+  @media (max-width:600px){
+    .scroll-head{ padding:70px 22px 22px; }
+    .scroll-body{ padding:26px 22px 30px; }
+    .kanji-mark{ left:16px; top:16px; width:46px; height:46px; font-size:22px; }
+    .rank-tag{ right:16px; top:20px; font-size:10px; }
+  }
+
+  h3.h{ font-size:17px; margin:0 0 12px; color:var(--ink); }
+  h3.h .roman{ display:inline-block; background:var(--gold-deep); color:#fff8ec; font-size:11px; padding:2px 8px; border-radius:3px; margin-right:8px; letter-spacing:.05em; }
+
+  .quote{ margin:0 0 26px; padding:18px 22px; background:rgba(184,154,99,.16); border-left:3px solid var(--gold); border-radius:2px; font-style:italic; color:var(--ink-soft); font-size:14.5px; line-height:1.65; }
+  .quote cite{ display:block; margin-top:8px; font-style:normal; font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--gold-deep); }
+
+  .steps{ list-style:none; margin:0 0 26px; padding:0; counter-reset:step; display:grid; gap:12px; }
+  .steps li{ counter-increment:step; position:relative; padding:13px 16px 13px 50px; background:var(--sand-1); border:1px solid rgba(138,95,31,.25); border-radius:4px; font-size:14px; line-height:1.55; }
+  .steps li::before{ content:counter(step); position:absolute; left:13px; top:50%; transform:translateY(-50%); width:24px; height:24px; border-radius:50%; background:var(--gold); color:#fff8ec; font-weight:600; font-size:12px; display:flex; align-items:center; justify-content:center; }
+  .steps li strong{ color:var(--gold-deep); }
+
+  .plain-list{ margin:0 0 26px; padding:0; list-style:none; display:grid; gap:9px; }
+  .plain-list li{ padding-left:18px; position:relative; font-size:14px; line-height:1.55; }
+  .plain-list li::before{ content:"◆"; position:absolute; left:0; top:1px; font-size:8px; color:var(--gold); }
+
+  .outcomes{ display:grid; gap:10px; margin-bottom:26px; }
+  .outcome{ padding:13px 16px; border-radius:4px; background:rgba(255,255,255,.35); border:1px solid rgba(138,95,31,.22); font-size:14px; line-height:1.5; }
+  .outcome b{ color:var(--gold-deep); display:block; margin-bottom:3px; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+
+  .footnote{ margin:8px 0 0; padding:14px 18px; border:1px dashed rgba(138,95,31,.45); border-radius:4px; font-size:12.5px; color:var(--ink-soft); font-style:italic; background:rgba(184,154,99,.10); }
+
+  table.doc-table{ width:100%; border-collapse:collapse; margin:0 0 26px; font-size:13.5px; }
+  table.doc-table th, table.doc-table td{ border:1px solid rgba(138,95,31,.28); padding:9px 12px; text-align:left; vertical-align:top; }
+  table.doc-table th{ background:var(--sand-2); color:var(--ink); font-size:12.5px; text-transform:uppercase; letter-spacing:.03em; }
+  table.doc-table tr:nth-child(even) td{ background:rgba(255,255,255,.35); }
+
+  .threat-scale{ display:grid; gap:10px; margin-bottom:26px; }
+  .threat{ display:grid; grid-template-columns:52px 1fr; gap:14px; align-items:start; padding:12px 14px; border-radius:5px; background:rgba(255,255,255,.35); border:1px solid rgba(138,95,31,.2); }
+  .threat .rk{ width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:17px; color:#fff8ec; }
+  .threat .txt b{ display:block; font-size:14px; margin-bottom:2px; }
+  .threat .txt span{ display:block; font-size:12.5px; color:var(--ink-soft); }
+  .rk-E{ background:#7d9c6b; } .rk-D{ background:#8ba26e; } .rk-C{ background:#c9a13a; }
+  .rk-B{ background:#c9772f; } .rk-A{ background:#b8492f; } .rk-S{ background:#8a2020; }
+
+  .zone-grid{ display:grid; gap:10px; margin-bottom:26px; }
+  .zone{ display:flex; align-items:center; gap:14px; padding:12px 14px; border-radius:5px; background:rgba(255,255,255,.35); border:1px solid rgba(138,95,31,.2); font-size:13.5px; }
+  .zone .dot{ width:14px; height:14px; border-radius:50%; flex-shrink:0; }
+  .zone-vert .dot{ background:#5c7a4a; } .zone-jaune .dot{ background:#c9a13a; } .zone-orange .dot{ background:#c9772f; } .zone-rouge .dot{ background:#8a2020; }
+
+  .division-hero{ text-align:center; margin-bottom:28px; }
+  .division-hero .big-glyph{ width:80px; height:80px; margin:0 auto 12px; border-radius:50%; background:radial-gradient(circle at 30% 30%, var(--gold), var(--gold-deep)); color:#fff8ec; display:flex; align-items:center; justify-content:center; font-size:36px; box-shadow:0 8px 18px rgba(0,0,0,.25); }
+  .division-hero h4{ margin:0 0 4px; font-size:19px; }
+  .division-hero p{ margin:0; font-size:13px; color:var(--ink-soft); font-style:italic; }
+
+  .ribbon-grid{ display:grid; gap:10px; margin-bottom:20px; }
+  .ribbon{ display:flex; align-items:center; gap:14px; padding:12px 16px; border-radius:5px; background:rgba(255,255,255,.35); border:1px solid rgba(138,95,31,.2); }
+  .ribbon .swatch{ width:16px; height:34px; border-radius:2px; flex-shrink:0; }
+  .ribbon .t{ font-size:13.5px; }
+  .ribbon .t b{ display:block; font-size:13.5px; }
+  .ribbon .t span{ display:block; font-size:12px; color:var(--ink-soft); }
+
+  .danger-badge{ display:inline-block; padding:2px 9px; border-radius:12px; font-size:11.5px; font-weight:600; color:#fff8ec; }
+  .dg-faible{ background:#5c7a4a; } .dg-moyen{ background:#8ba24f; } .dg-eleve{ background:#c9772f; } .dg-tres-eleve{ background:#b8492f; } .dg-mortel{ background:#5a1414; }
+
+  .flore-table-note{ font-size:12.5px; color:var(--ink-soft); font-style:italic; margin-bottom:12px; }
+
+  footer.site-foot{ text-align:center; padding:50px 20px 70px; color:#fff8ec; }
+  footer.site-foot .motto{ font-style:italic; margin-bottom:8px; font-size:15px; }
+  footer.site-foot .small{ font-size:12px; opacity:.75; }
+
+  .back-top{ display:inline-block; margin-top:18px; font-size:12px; color:var(--gold-deep); text-decoration:none; letter-spacing:.05em; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a href="#accueil" class="brand"><span class="glyph">砂</span> Brigade Scientifique</a>
+    <button class="menu-toggle" onclick="document.getElementById('navgroups').classList.toggle('open')">☰</button>
+  </div>
+  <div class="topnav-inner" style="padding-top:0;">
+    <div class="navgroups" id="navgroups">
+      <div class="navgroup"><span>学 Apprentissage</span><ul>
+        <li><a href="#recrutement">Processus de recrutement</a></li>
+        <li><a href="#suivi-carriere">Suivi de carrière</a></li>
+        <li><a href="#classification-menaces">Classification des menaces</a></li>
+        <li><a href="#dispositif-locaux">Dispositif des locaux</a></li>
+      </ul></div>
+      <div class="navgroup"><span>要 Informations</span><ul>
+        <li><a href="#serment">Serment de la Brigade</a></li>
+        <li><a href="#guide-promotions">Guide des promotions</a></li>
+        <li><a href="#gestion-materiel">Matériel & budgets</a></li>
+        <li><a href="#protocole-urgence">Protocole d'urgence</a></li>
+        <li><a href="#comite-ethique">Comité d'éthique</a></li>
+      </ul></div>
+      <div class="navgroup"><span>専 Divisions</span><ul>
+        <li><a href="#division-seimei">Division Seimei</a></li>
+        <li><a href="#division-daichiten">Division Daichi-Ten</a></li>
+        <li><a href="#division-karakuri">Division Karakuri</a></li>
+      </ul></div>
+      <div class="navgroup"><span>賞 Divers</span><ul>
+        <li><a href="#recompenses">Récompenses internes</a></li>
+      </ul></div>
+      <div class="navgroup"><span>獣 Faune & Flore</span><ul>
+        <li><a href="#repartition-especes">Répartition des espèces</a></li>
+        <li><a href="#databook-medical">Databook médical</a></li>
+      </ul></div>
+      <div class="navgroup"><span>書 Documents tiers</span><ul>
+        <li><a href="#historique">Historique & organisation</a></li>
+        <li><a href="#relations-village">Relations avec le village</a></li>
+        <li><a href="#rapport-incident">Rapport d'incident</a></li>
+      </ul></div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="accueil">
+  <div class="kanji-row">砂 · 生 · 地 · 機</div>
+  <h1>Brigade Scientifique</h1>
+  <p class="sub">Village Caché du Sable</p>
+  <p class="lead">La Brigade Scientifique veille, depuis sa fondation, à mettre la recherche au service du village : soigner, comprendre, construire, anticiper. Aujourd'hui placée sous la gestion des Shirogane, elle poursuit cette mission à travers trois divisions complémentaires — <strong>Seimei</strong>, <strong>Daichi-Ten</strong> et <strong>Karakuri</strong> — chacune porteuse d'un savoir-faire propre au désert.</p>
+  <a class="cta" href="#archives">Consulter les archives ▾</a>
+  <div class="divisions">
+    <div><b>生</b>Seimei</div>
+    <div><b>地</b>Daichi-Ten</div>
+    <div><b>機</b>Karakuri</div>
+  </div>
+</section>
+
+<section class="archives" id="archives">
+  <h2>Salle des archives</h2>
+  <p class="hint">Choisissez un parchemin à dérouler.</p>
+
+  <div class="category-block">
+    <h3>学 Apprentissage</h3>
+    <div class="card-grid">
+      <a class="arc-card" href="#recrutement"><span class="glyph">募</span><span class="t">Processus de recrutement</span><span class="d">Candidature, entretien, intégration</span><span class="go">Dérouler le parchemin →</span></a>
+      <a class="arc-card" href="#suivi-carriere"><span class="glyph">道</span><span class="t">Suivi de carrière</span><span class="d">Grille d'évaluation annuelle</span><span class="go">Dérouler le parchemin →</span></a>
+      <a class="arc-card" href="#classification-menaces"><span class="glyph">危</span><span class="t">Classification des menaces</span><span class="d">Échelle de E à S</span><span class="go">Dérouler le parchemin →</span></a>
+      <a class="arc-card" href="#dispositif-locaux"><span class="glyph">房</span><span class="t">Dispositif des locaux</span><span class="d">Ailes, zones et sécurité</span><span class="go">Dérouler le parchemin →</span></a>
+    </div>
+  </div>
+
+  <div class="category-block">
+    <h3>要 Informations</h3>
+    <div class="card-grid">
+      <a class="arc-card" href="#serment"><span class="glyph">誓</span><span class="t">Serment de la Brigade</span><span class="d">Engagement solennel d'intégration</span><span class="go">Dérouler le parchemin →</span></a>
+      <a class="arc-card" href="#guide-promotions"><span class="glyph">昇</span><span class="t">Guide des promotions</span><span class="d">Grades et évolution de carrière</span><span class="go">Dérouler le parchemin →</span></a>
+      <a class="arc-card" href="#gestion-materiel"><span class="glyph">財</span><span class="t">Matériel & budgets</span><span class="d">Ressources et validations</span><span class="go">Dérouler le parchemin →</span></a>
+      <a class="arc-card" href="#protocole-urgence"><span class="glyph">急</span><span class="t">Protocole d'urgence</span><span class="d">Gestion de crise</span><span class="go">Dérouler le parchemin →</span></a>
+      <a class="arc-card" href="#comite-ethique"><span class="glyph">倫</span><span class="t">Comité d'éthique</span><span class="d">Validation des recherches sensibles</span><span class="go">Dérouler le parchemin →</span></a>
+    </div>
+  </div>
+
+  <div class="category-block">
+    <h3>専 Divisions</h3>
+    <div class="card-grid">
+      <a class="arc-card" href="#division-seimei"><span class="glyph">生</span><span class="t">Division Seimei</span><span class="d">Biologie · Chimie · Botanique</span><span class="go">Dérouler le parchemin →</span></a>
+      <a class="arc-card" href="#division-daichiten"><span class="glyph">地</span><span class="t">Division Daichi-Ten</span><span class="d">Géologie · Astronomie · Climat</span><span class="go">Dérouler le parchemin →</span></a>
+      <a class="arc-card" href="#division-karakuri"><span class="glyph">機</span><span class="t">Division Karakuri</span><span class="d">R&D technologique</span><span class="go">Dérouler le parchemin →</span></a>
+    </div>
+  </div>
+
+  <div class="category-block">
+    <h3>賞 Divers</h3>
+    <div class="card-grid">
+      <a class="arc-card" href="#recompenses"><span class="glyph">賞</span><span class="t">Récompenses internes</span><span class="d">Rubans et distinctions</span><span class="go">Dérouler le parchemin →</span></a>
+    </div>
+  </div>
+
+  <div class="category-block">
+    <h3>獣 Faune & Flore</h3>
+    <div class="card-grid">
+      <a class="arc-card" href="#repartition-especes"><span class="glyph">獣</span><span class="t">Répartition des espèces</span><span class="d">Guide de catalogage</span><span class="go">Dérouler le parchemin →</span></a>
+      <a class="arc-card" href="#databook-medical"><span class="glyph">薬</span><span class="t">Databook médical</span><span class="d">Plantes médicinales et toxiques</span><span class="go">Dérouler le parchemin →</span></a>
+    </div>
+  </div>
+
+  <div class="category-block">
+    <h3>書 Documents tiers</h3>
+    <div class="card-grid">
+      <a class="arc-card" href="#historique"><span class="glyph">史</span><span class="t">Historique & organisation</span><span class="d">Fondation et structure</span><span class="go">Dérouler le parchemin →</span></a>
+      <a class="arc-card" href="#relations-village"><span class="glyph">里</span><span class="t">Relations avec le village</span><span class="d">Place dans Sunagakure</span><span class="go">Dérouler le parchemin →</span></a>
+      <a class="arc-card" href="#rapport-incident"><span class="glyph">報</span><span class="t">Rapport d'incident</span><span class="d">Modèle à dupliquer</span><span class="go">Dérouler le parchemin →</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="section-wrap">
+
+  <!-- RECRUTEMENT -->
+  <article class="scroll" id="recrutement">
+    <div class="kanji-mark">募</div>
+    <div class="rank-tag"><span>Apprentissage</span><span>01</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Brigade Scientifique de Sunagakure</p>
+      <h2>Processus de recrutement</h2>
+    </div>
+    <div class="scroll-body">
+      <blockquote class="quote">« Mon clan a bâti cette Brigade avec la conviction que le savoir est une arme aussi précieuse que le chakra. Aujourd'hui, j'ouvre à nouveau ses portes à celles et ceux qui souhaitent mettre leur intelligence, leur curiosité ou leur ingéniosité au service de Sunagakure. »
+        <cite>Soraku Shirogane, co-gérant de la Brigade Scientifique</cite>
+      </blockquote>
+
+      <h3 class="h"><span class="roman">I</span>Étapes du recrutement</h3>
+      <ol class="steps">
+        <li><strong>Candidature</strong> — le candidat soumet une présentation de son personnage et la division qui l'intéresse.</li>
+        <li><strong>Entretien</strong> — rencontre avec la co-gérance ou le responsable des recrutements, afin d'évaluer la motivation et la cohérence du profil.</li>
+        <li><strong>Évaluation pratique</strong> — mise en situation ou test propre à la division (exercice de laboratoire, relevé de terrain…).</li>
+        <li><strong>Intégration officielle</strong> — affectation définitive au sein de la Brigade, avec remise d'un titre.</li>
+      </ol>
+
+      <h3 class="h"><span class="roman">II</span>Critères de sélection</h3>
+      <ul class="plain-list">
+        <li>Motivation et cohérence du profil avec la division choisie.</li>
+        <li>Connaissances ou aptitudes pertinentes ou, à défaut, une réelle volonté d'apprentissage.</li>
+        <li>Respect du règlement et de l'éthique de la Brigade Scientifique.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">III</span>Informations à fournir</h3>
+      <ul class="plain-list">
+        <li>Identité de la personne (nom, âge, origine, statut shinobi).</li>
+        <li>Division souhaitée et motivation pour ce choix.</li>
+        <li>Compétences, spécialités ou expériences déjà acquises en lien avec la division visée.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">IV</span>Issues possibles</h3>
+      <div class="outcomes">
+        <div class="outcome"><b>Acceptation</b>Acceptation directe dans la division demandée.</div>
+        <div class="outcome"><b>Réorientation</b>Orientation vers une autre division jugée plus adaptée au profil du candidat.</div>
+        <div class="outcome"><b>Mise en attente</b>Mise en attente, avec retour constructif sur les points à retravailler.</div>
+      </div>
+
+      <p class="footnote">Le système de recrutement sera amené à être retravaillé dans les mois à venir. Ce parchemin sert de ligne directrice : rien n'oblige à le suivre à la lettre.</p>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- SUIVI CARRIERE -->
+  <article class="scroll" id="suivi-carriere">
+    <div class="kanji-mark">道</div>
+    <div class="rank-tag"><span>Apprentissage</span><span>02</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Grille d'évaluation annuelle</p>
+      <h2>Suivi de carrière</h2>
+    </div>
+    <div class="scroll-body">
+      <h3 class="h"><span class="roman">I</span>Objectif</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">Ce document permet de faire un point régulier sur le parcours d'un membre de la Brigade : il complète le Guide des Promotions en donnant un cadre concret à l'évaluation de chacun, indépendamment d'une demande de promotion.</p>
+
+      <h3 class="h"><span class="roman">II</span>Fréquence et déroulement</h3>
+      <ul class="plain-list">
+        <li>Une évaluation est réalisée au moins une fois par an, ou à l'initiative du Responsable de division.</li>
+        <li>Elle prend la forme d'un entretien individuel, suivi du remplissage de la grille.</li>
+        <li>Le membre évalué peut consulter sa grille et y ajouter ses propres commentaires.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">III</span>Grille d'évaluation</h3>
+      <table class="doc-table">
+        <thead><tr><th>Critère</th><th>Appréciation</th><th>Commentaire</th></tr></thead>
+        <tbody>
+          <tr><td>Rigueur scientifique</td><td>—</td><td>—</td></tr>
+          <tr><td>Contribution aux projets de la division</td><td>—</td><td>—</td></tr>
+          <tr><td>Respect du règlement et des protocoles</td><td>—</td><td>—</td></tr>
+          <tr><td>Esprit d'équipe et collaboration</td><td>—</td><td>—</td></tr>
+          <tr><td>Capacité d'encadrement (si applicable)</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">IV</span>Suites possibles</h3>
+      <ul class="plain-list">
+        <li>Aucune action particulière, poursuite normale du parcours.</li>
+        <li>Promotion proposée (voir Guide des Promotions).</li>
+        <li>Formation ou accompagnement recommandé.</li>
+        <li>Réorientation vers une autre division envisagée.</li>
+        <li>Point de vigilance signalé, à réévaluer prochainement.</li>
+      </ul>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- CLASSIFICATION DES MENACES -->
+  <article class="scroll" id="classification-menaces">
+    <div class="kanji-mark">危</div>
+    <div class="rank-tag"><span>Apprentissage</span><span>03</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Échelle d'évaluation et de réponse, de E à S</p>
+      <h2>Classification des menaces</h2>
+    </div>
+    <div class="scroll-body">
+      <h3 class="h"><span class="roman">I</span>Principe général</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">La Brigade utilise une échelle de classification des menaces alignée sur le système de rang des missions shinobi (E à S), afin de faciliter la communication avec le reste du village. Cette échelle s'applique à tout spécimen, substance, phénomène ou situation représentant un danger potentiel.</p>
+
+      <div class="threat-scale">
+        <div class="threat"><div class="rk rk-E">E</div><div class="txt"><b>Négligeable</b><span>Anomalie mineure, spécimen totalement inoffensif. Documentation simple, aucune mesure particulière.</span></div></div>
+        <div class="threat"><div class="rk rk-D">D</div><div class="txt"><b>Faible</b><span>Échantillon à manipuler avec prudence, risque limité. Équipement standard, rapport au responsable de division.</span></div></div>
+        <div class="threat"><div class="rk rk-C">C</div><div class="txt"><b>Modérée</b><span>Substance légèrement toxique, spécimen agressif mais maîtrisable. Confinement standard, supervision d'un Chercheur Senior.</span></div></div>
+        <div class="threat"><div class="rk rk-B">B</div><div class="txt"><b>Élevée</b><span>Poison puissant, spécimen dangereux, anomalie climatique sévère. Confinement renforcé, équipe dédiée, information à la gérance.</span></div></div>
+        <div class="threat"><div class="rk rk-A">A</div><div class="txt"><b>Très élevée</b><span>Agent biologique/chimique létal, créature de combat redoutable. Protocole d'urgence, évacuation partielle, coordination avec les forces shinobi.</span></div></div>
+        <div class="threat"><div class="rk rk-S">S</div><div class="txt"><b>Catastrophique</b><span>Risque d'anéantissement, contamination ou arme à grande échelle. Alerte générale, confinement maximal, intervention de la gérance et, si nécessaire, du Kazekage.</span></div></div>
+      </div>
+
+      <h3 class="h"><span class="roman">II</span>Procédure de signalement</h3>
+      <ol class="steps">
+        <li>Identification immédiate de la menace par la personne qui la découvre.</li>
+        <li>Classification provisoire, établie au jugement du découvreur en attendant confirmation.</li>
+        <li>Confirmation de la classification par un responsable de division ou un Expert.</li>
+        <li>Application du protocole de réponse correspondant au rang confirmé.</li>
+        <li>Rédaction d'un rapport écrit dans les 24 heures suivant l'incident, versé aux archives.</li>
+      </ol>
+
+      <h3 class="h"><span class="roman">III</span>Réévaluation de la classification</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0;">Une menace peut être reclassée, à la hausse comme à la baisse, en fonction des informations recueillies après son signalement initial. Toute classification doit être validée par un scientifique Senior au minimum, et par la gérance pour tout passage au rang A ou S.</p>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- DISPOSITIF DES LOCAUX -->
+  <article class="scroll" id="dispositif-locaux">
+    <div class="kanji-mark">房</div>
+    <div class="rank-tag"><span>Apprentissage</span><span>04</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Organisation spatiale et zones de sécurité</p>
+      <h2>Dispositif des locaux</h2>
+    </div>
+    <div class="scroll-body">
+      <h3 class="h"><span class="roman">I</span>Vue d'ensemble</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">Les locaux de la Brigade se déploient sur plusieurs ailes organisées autour d'une zone commune centrale, à proximité des instances dirigeantes du village. Chaque division dispose de son propre espace de travail, tout en partageant certaines installations transversales.</p>
+
+      <h3 class="h"><span class="roman">II</span>Aile Seimei</h3>
+      <ul class="plain-list">
+        <li>Laboratoires de biologie et de chimie, dotés de postes de manipulation sécurisés.</li>
+        <li>Serre botanique climatisée, dédiée à la culture et à l'étude des plantes du désert.</li>
+        <li>Salle de confinement biologique et chimique, pour les substances et spécimens classés.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">III</span>Aile Daichi-Ten</h3>
+      <ul class="plain-list">
+        <li>Observatoire, utilisé pour les relevés astronomiques et la navigation nocturne.</li>
+        <li>Salle des cartes, où sont conservés les relevés topographiques du désert.</li>
+        <li>Laboratoire géologique et station météorologique.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">IV</span>Aile Karakuri</h3>
+      <ul class="plain-list">
+        <li>Atelier de fabrication et forge, pour la conception de pièces mécaniques.</li>
+        <li>Salle d'essai des prototypes, isolée pour des raisons de sécurité.</li>
+        <li>Entrepôt de matériaux, regroupant alliages et composants en réserve.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">V</span>Zones communes</h3>
+      <ul class="plain-list">
+        <li>Bibliothèque et archives centrales, accessibles à tous les membres titulaires.</li>
+        <li>Salle de réunion, utilisée pour les briefings inter-divisions.</li>
+        <li>Bureau de la gérance, où sont traités les dossiers sensibles.</li>
+        <li>Infirmerie de la Brigade, en lien avec les services médicaux du village.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">VI</span>Protocoles de sécurité générale</h3>
+      <ul class="plain-list">
+        <li>Port d'un badge d'accès personnel, obligatoire dès la zone jaune.</li>
+        <li>Registre d'entrée et de sortie pour toute zone orange ou rouge.</li>
+        <li>Équipement de protection individuelle obligatoire dans les laboratoires à risque.</li>
+        <li>Signalement immédiat de toute anomalie ou intrusion suspectée.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">VII</span>Niveaux de sécurité</h3>
+      <div class="zone-grid">
+        <div class="zone zone-vert"><span class="dot"></span><span><b>Vert · libre</b> — Zones communes, couloirs, accueil. Accès : tout membre, et visiteurs accompagnés.</span></div>
+        <div class="zone zone-jaune"><span class="dot"></span><span><b>Jaune · restreint</b> — Laboratoires de division, ateliers. Accès : membres affectés à la division et responsables.</span></div>
+        <div class="zone zone-orange"><span class="dot"></span><span><b>Orange · sensible</b> — Salles de confinement, archives classifiées. Accès : responsables de division et co-gérance.</span></div>
+        <div class="zone zone-rouge"><span class="dot"></span><span><b>Rouge · interdit</b> — Coffre des recherches classées rang A ou S. Accès : co-gérance uniquement, sur autorisation écrite.</span></div>
+      </div>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- SERMENT -->
+  <article class="scroll" id="serment">
+    <div class="kanji-mark">誓</div>
+    <div class="rank-tag"><span>Information</span><span>01</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Engagement solennel prêté lors de l'intégration officielle</p>
+      <h2>Serment de la Brigade Scientifique</h2>
+    </div>
+    <div class="scroll-body">
+      <h3 class="h"><span class="roman">I</span>Contexte</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">Le serment est prononcé lors de la dernière étape du Processus de Recrutement, l'Intégration officielle : le candidat, ayant achevé sa période d'essai, prête serment devant son Responsable de division et, si possible, devant la co-gérance. Cette prestation marque son entrée définitive dans la Brigade et précède la remise de son badge. Le serment reprend la devise historique de la Brigade, héritée de Ginraku Shirogane.</p>
+
+      <h3 class="h"><span class="roman">II</span>Le serment</h3>
+      <blockquote class="quote">
+        Je jure, devant la Brigade Scientifique et devant Sunagakure,<br><br>
+        De faire du savoir une arme au service du village, et non un outil de pouvoir personnel.<br>
+        De manier mes recherches avec rigueur, prudence et humilité.<br>
+        De ne jamais sacrifier la sécurité d'autrui à la seule quête d'un résultat.<br>
+        De transmettre ce que j'apprends à ceux qui viendront après moi.<br>
+        De garder le silence sur ce qui doit rester secret, et la vérité sur ce qui doit être dit.<br>
+        Et de rester loyal à Sunagakure, dans le sable comme dans l'ombre des laboratoires.<br><br>
+        Du sable, je tire la vie ; par le savoir, je forge l'avenir.
+      </blockquote>
+
+      <h3 class="h"><span class="roman">III</span>Engagement complémentaire selon la division</h3>
+      <p style="font-size:13.5px; color:var(--ink-soft); margin:0 0 12px;">À la suite du serment commun, le nouveau membre peut prononcer une ligne supplémentaire propre à sa division, à la discrétion du Responsable qui l'accueille :</p>
+      <ul class="plain-list">
+        <li><strong>Seimei</strong> — « Je jure de soigner avant de nuire, et de ne jamais oublier que toute vie, même infime, mérite le respect. »</li>
+        <li><strong>Daichi-Ten</strong> — « Je jure de lire la terre et le ciel avec honnêteté, sans jamais en déformer ce qu'ils révèlent. »</li>
+        <li><strong>Karakuri</strong> — « Je jure de construire pour protéger, et de ne jamais forger un outil sans en mesurer le poids. »</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">IV</span>Déroulement de la cérémonie</h3>
+      <ol class="steps">
+        <li>Le nouveau membre se présente devant son Responsable de division.</li>
+        <li>Il prononce le Serment commun, puis la ligne complémentaire de sa division s'il le souhaite.</li>
+        <li>Le Responsable, ou la co-gérance, accueille officiellement le nouveau membre.</li>
+        <li>Le badge de la Brigade lui est remis, marquant la fin de la cérémonie.</li>
+      </ol>
+
+      <h3 class="h"><span class="roman">V</span>Portée du serment</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0;">Le serment n'a pas de valeur juridique en tant que telle, mais sa rupture flagrante — trahison, divulgation d'un secret, mise en danger délibérée d'autrui — est considérée comme une circonstance aggravante dans toute procédure disciplinaire engagée au titre du Règlement Intérieur.</p>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- GUIDE DES PROMOTIONS -->
+  <article class="scroll" id="guide-promotions">
+    <div class="kanji-mark">昇</div>
+    <div class="rank-tag"><span>Information</span><span>02</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Grades et évolution de carrière</p>
+      <h2>Guide des promotions</h2>
+    </div>
+    <div class="scroll-body">
+      <h3 class="h"><span class="roman">I</span>Principe général</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">La Brigade utilise des grades scientifiques propres, indépendants du rang shinobi du membre. Un Genin peut ainsi être Apprenti ou Chercheur Junior, tout comme un Jônin peut occuper un grade scientifique inférieur s'il débute dans la recherche. Seules l'expérience, la rigueur et la contribution aux travaux de la Brigade déterminent la progression.</p>
+
+      <h3 class="h"><span class="roman">II</span>Les grades de la Brigade</h3>
+      <ul class="plain-list">
+        <li><strong>Scientifique en test</strong> — nouvelle recrue en formation, encadrée par un scientifique confirmé. <em>Critère : recrutement validé, période d'essai en cours.</em></li>
+        <li><strong>Scientifique confirmé</strong> — membre titulaire, autonome sur les tâches courantes, responsable des jeunes scientifiques. <em>Critère : période d'essai réussie.</em></li>
+        <li><strong>Scientifique Seimei / Karakuri / Daichi-Ten</strong> — spécialisation acquise par recrutement interne dans l'une des trois divisions.</li>
+        <li><strong>Responsable de Division</strong> — dirige l'ensemble d'une division. <em>Critère : nomination par la co-gérance, généralement parmi les Experts ou Maîtres.</em></li>
+        <li><strong>Co-gérant et Gérant</strong> — direction générale de la Brigade Scientifique. <em>Critère : nomination ou transmission, validée par le directeur de l'hôpital.</em></li>
+      </ul>
+
+      <h3 class="h"><span class="roman">III</span>Processus de promotion</h3>
+      <ol class="steps">
+        <li>Candidature spontanée ou recommandation par un responsable de division.</li>
+        <li>Évaluation du dossier : projets menés, ancienneté, comportement, respect du règlement.</li>
+        <li>Entretien avec le responsable de division concerné, ou avec la gérance pour les grades les plus élevés.</li>
+        <li>Décision finale et annonce officielle au sein de la Brigade.</li>
+      </ol>
+
+      <h3 class="h"><span class="roman">IV</span>Critères transversaux évalués</h3>
+      <ul class="plain-list">
+        <li>Rigueur scientifique et qualité de la documentation produite.</li>
+        <li>Contribution effective aux projets de recherche de la division.</li>
+        <li>Respect du règlement intérieur et des protocoles de sécurité.</li>
+        <li>Capacité d'encadrement, à partir du grade de Chercheur Senior.</li>
+        <li>Esprit d'équipe et collaboration avec les autres divisions.</li>
+      </ul>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- GESTION MATERIEL -->
+  <article class="scroll" id="gestion-materiel">
+    <div class="kanji-mark">財</div>
+    <div class="rank-tag"><span>Information</span><span>03</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Brigade Scientifique de Sunagakure</p>
+      <h2>Gestion du matériel et des budgets</h2>
+    </div>
+    <div class="scroll-body">
+      <h3 class="h"><span class="roman">I</span>Principe général</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">Le matériel et les fonds de la Brigade sont des ressources communes, allouées selon les besoins réels des projets de recherche. Toute demande doit être justifiée et tracée, afin de garantir une répartition équitable entre les divisions.</p>
+
+      <h3 class="h"><span class="roman">II</span>Matériel courant</h3>
+      <ol class="steps">
+        <li>Le membre formule sa demande auprès du responsable de sa division.</li>
+        <li>Le responsable valide si le matériel est disponible en stock.</li>
+        <li>En cas de rupture, une commande est transmise aux artisans ou marchands concernés.</li>
+      </ol>
+
+      <h3 class="h"><span class="roman">III</span>Fonds pour un projet de recherche</h3>
+      <ol class="steps">
+        <li>Le porteur du projet soumet une estimation budgétaire au Responsable de division.</li>
+        <li>Le Responsable valide directement les demandes de faible montant.</li>
+        <li>Les demandes importantes sont transmises à la co-gérance.</li>
+      </ol>
+
+      <h3 class="h"><span class="roman">IV</span>Seuils de validation</h3>
+      <table class="doc-table">
+        <thead><tr><th>Type de demande</th><th>Validation requise</th></tr></thead>
+        <tbody>
+          <tr><td>Matériel courant en stock</td><td>Responsable de division</td></tr>
+          <tr><td>Commande de matériel non disponible</td><td>Responsable + bon de commande</td></tr>
+          <tr><td>Fonds, projet de faible ampleur</td><td>Responsable de division</td></tr>
+          <tr><td>Fonds, projet de grande ampleur</td><td>Co-gérance</td></tr>
+          <tr><td>Ressource rare ou classée</td><td>Gérance, + Comité d'Éthique si applicable</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">V</span>Suivi et inventaire</h3>
+      <ul class="plain-list">
+        <li>Chaque division tient un registre du matériel emprunté, consommé ou en réserve.</li>
+        <li>Un inventaire global est réalisé périodiquement par la co-gérance.</li>
+        <li>Toute perte ou casse importante doit faire l'objet d'un signalement, voire d'un Rapport d'Incident.</li>
+      </ul>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- PROTOCOLE URGENCE -->
+  <article class="scroll" id="protocole-urgence">
+    <div class="kanji-mark">急</div>
+    <div class="rank-tag"><span>Information</span><span>04</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Gestion de crise au sein de la Brigade Scientifique</p>
+      <h2>Protocole d'urgence</h2>
+    </div>
+    <div class="scroll-body">
+      <h3 class="h"><span class="roman">I</span>Objectif</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">Ce protocole définit la conduite à tenir face à un incident majeur : menace confirmée de rang A ou S, intrusion, sabotage, ou tout événement mettant en danger immédiat des membres de la Brigade ou du village.</p>
+
+      <h3 class="h"><span class="roman">II</span>Déclenchement du protocole</h3>
+      <ul class="plain-list">
+        <li>Confirmation d'une menace de rang A ou S.</li>
+        <li>Intrusion ou sabotage avéré dans une zone sensible (orange ou rouge).</li>
+        <li>Évènement mettant en danger la vie de plusieurs membres simultanément.</li>
+        <li>Toute situation jugée critique par un Responsable de division ou la gérance.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">III</span>Chaîne d'alerte</h3>
+      <ol class="steps">
+        <li><strong>Découvreur de l'incident</strong> alerte immédiatement le responsable de zone le plus proche, sans tenter d'intervenir seul si le danger dépasse ses compétences.</li>
+        <li><strong>Responsable de division</strong> confirme la gravité, déclenche l'évacuation de la zone si nécessaire, informe la gérance sans délai.</li>
+        <li><strong>Co-gérance</strong> active officiellement le Protocole d'Urgence ; informe le Kazekage et/ou les forces spéciales si le rang S est confirmé.</li>
+        <li><strong>Équipe d'intervention dédiée</strong> procède au confinement ou à la neutralisation de la menace, sous la coordination de la gérance.</li>
+      </ol>
+
+      <h3 class="h"><span class="roman">IV</span>Mesures d'évacuation</h3>
+      <ul class="plain-list">
+        <li>Priorité absolue à l'évacuation du personnel non indispensable à la gestion de la crise.</li>
+        <li>Point de rassemblement désigné en zone verte, à l'écart de l'incident.</li>
+        <li>Comptage systématique des membres présents avant et après évacuation.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">V</span>Confinement et neutralisation</h3>
+      <ul class="plain-list">
+        <li>Utilisation prioritaire du matériel de confinement déjà présent dans la zone.</li>
+        <li>Intervention réservée aux membres formés ou aux équipes désignées.</li>
+        <li>Recours aux forces shinobi si la menace dépasse les capacités de la Brigade.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">VI</span>Communication de crise</h3>
+      <ul class="plain-list">
+        <li>Seule la co-gérance, ou une personne qu'elle désigne, communique officiellement sur l'incident.</li>
+        <li>Aucune information non confirmée ne doit circuler tant que la situation n'est pas stabilisée.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">VII</span>Retour à la normale</h3>
+      <ul class="plain-list">
+        <li>Confirmation par la gérance que la menace est neutralisée ou stabilisée.</li>
+        <li>Levée officielle du protocole d'urgence.</li>
+        <li>Débriefing avec les personnes impliquées.</li>
+        <li>Rédaction obligatoire d'un Rapport d'Incident complet.</li>
+      </ul>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- COMITE ETHIQUE -->
+  <article class="scroll" id="comite-ethique">
+    <div class="kanji-mark">倫</div>
+    <div class="rank-tag"><span>Information</span><span>05</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Brigade Scientifique de Sunagakure</p>
+      <h2>Comité d'éthique</h2>
+    </div>
+    <div class="scroll-body">
+      <h3 class="h"><span class="roman">I</span>Rôle du comité</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">Le Comité d'Éthique veille à ce que les recherches menées par la Brigade restent conformes aux valeurs du village et au Règlement Intérieur, en particulier lorsqu'elles impliquent des êtres vivants, des risques importants, ou des applications à double usage (soin et arme, par exemple).</p>
+
+      <h3 class="h"><span class="roman">II</span>Composition</h3>
+      <ul class="plain-list">
+        <li>Les trois Responsables de Division (Seimei, Daichi-Ten, Karakuri).</li>
+        <li>Un représentant de la gérance, qui préside les séances.</li>
+        <li>Un membre extérieur à la Brigade, civil ou shinobi, désigné pour un regard neutre.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">III</span>Cas nécessitant une validation</h3>
+      <ul class="plain-list">
+        <li>Toute expérimentation impliquant un être vivant, animal ou humain.</li>
+        <li>Tout projet de recherche à double usage évident (soin/poison, outil/arme).</li>
+        <li>Tout projet anticipé comme générant une menace de rang A ou S.</li>
+        <li>Toute recherche impliquant une collaboration extérieure au village.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">IV</span>Procédure de saisine</h3>
+      <ol class="steps">
+        <li>Le chercheur porteur du projet soumet une description écrite : objectifs, méthode, risques anticipés.</li>
+        <li>Le Responsable de division concerné transmet le dossier au Comité d'Éthique.</li>
+        <li>Le Comité se réunit, étudie le dossier et peut demander des compléments.</li>
+        <li>Une décision est rendue et transmise par écrit au chercheur.</li>
+      </ol>
+
+      <h3 class="h"><span class="roman">V</span>Décisions possibles</h3>
+      <table class="doc-table">
+        <thead><tr><th>Décision</th><th>Conséquence</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Validation</strong></td><td>Le projet peut être mené tel que présenté.</td></tr>
+          <tr><td><strong>Validation conditionnelle</strong></td><td>Le projet est autorisé sous réserve de modifications imposées par le comité.</td></tr>
+          <tr><td><strong>Renvoi pour complément</strong></td><td>Le dossier est jugé incomplet ; des informations supplémentaires sont demandées.</td></tr>
+          <tr><td><strong>Refus</strong></td><td>Le projet ne peut pas être mené en l'état au sein de la Brigade.</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13.5px; color:var(--ink-soft); margin:0;">En cas de refus, le chercheur porteur du projet peut demander un second examen, accompagné d'arguments ou d'éléments nouveaux. La décision finale en second examen revient à la co-gérance.</p>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- DIVISION SEIMEI -->
+  <article class="scroll" id="division-seimei">
+    <div class="kanji-mark">生</div>
+    <div class="rank-tag"><span>Spécialisation</span><span>01</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Biologie · Chimie · Botanique</p>
+      <h2>Division Seimei</h2>
+    </div>
+    <div class="scroll-body">
+      <div class="division-hero">
+        <div class="big-glyph">生</div>
+        <h4>Seimei — « La Vie »</h4>
+        <p>生命 · Biologie / Chimie / Botanique</p>
+      </div>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">La Division Seimei regroupe les chercheurs qui étudient le vivant sous toutes ses formes : flore du désert, organismes vivants, réactions chimiques, génétique, toxicologie. C'est historiquement l'une des divisions les plus actives de la Brigade, tant ses applications — médicales, offensives ou défensives — sont nombreuses.</p>
+
+      <h3 class="h"><span class="roman">I</span>Domaines couverts</h3>
+      <ul class="plain-list">
+        <li><strong>Biologie</strong> — physiologie, anatomie, génétique, adaptation au climat aride.</li>
+        <li><strong>Chimie</strong> — toxicologie, pharmacologie, synthèse de composés (remèdes, poisons, explosifs contrôlés).</li>
+        <li><strong>Botanique</strong> — étude, culture et hybridation des plantes du désert, usages médicinaux ou offensifs.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">II</span>Missions concrètes</h3>
+      <ul class="plain-list">
+        <li>Recherche médicale et pharmacologique : soins, remèdes, antidotes.</li>
+        <li>Étude et culture de la flore désertique : variétés résistantes à la sécheresse.</li>
+        <li>Toxicologie : analyse de venins, poisons et contre-mesures.</li>
+        <li>Génétique appliquée : mutations et adaptations liées au chakra.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">III</span>Exemples de projets</h3>
+      <ul class="plain-list">
+        <li>Antidotes contre les venins de scorpions et serpents du désert.</li>
+        <li>Hybridation de cactus médicinaux résistants à la sécheresse.</li>
+        <li>Synthèse de composés chimiques à double usage, soin ou combat.</li>
+        <li>Cartographie génétique de la faune locale.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">IV</span>Profil recherché</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">Curiosité scientifique, patience, rigueur expérimentale et un intérêt marqué pour le vivant — qu'il s'agisse de soigner, de comprendre ou, parfois, de neutraliser.</p>
+
+      <h3 class="h"><span class="roman">V</span>Glossaire avancé</h3>
+      <table class="doc-table">
+        <thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+        <tbody>
+          <tr><td>Toxine / Antitoxine</td><td>Substance nuisible produite par un organisme, et son remède associé.</td></tr>
+          <tr><td>Phytothérapie</td><td>Usage thérapeutique des plantes.</td></tr>
+          <tr><td>Pathogène</td><td>Agent capable de provoquer une maladie.</td></tr>
+          <tr><td>Culture in vitro</td><td>Reproduction contrôlée d'un organisme en laboratoire.</td></tr>
+          <tr><td>Nécropsie</td><td>Examen d'un organisme mort à des fins d'étude.</td></tr>
+          <tr><td>Hybridation</td><td>Croisement de deux variétés pour obtenir de nouvelles propriétés.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">VI</span>Spécimens déjà répertoriés</h3>
+      <table class="doc-table">
+        <thead><tr><th>Nom</th><th>Catégorie</th><th>Particularité</th></tr></thead>
+        <tbody>
+          <tr><td>Cactus-Lance du Sud</td><td>Flore</td><td>Épines contenant une sève utilisée pour un anesthésiant léger.</td></tr>
+          <tr><td>Scorpion Voile-de-Sable</td><td>Faune</td><td>Venin neurotoxique modéré, classé menace C.</td></tr>
+          <tr><td>Racine d'Ombre</td><td>Flore</td><td>Racine rare aux propriétés cicatrisantes, poussant en sous-sol humide.</td></tr>
+          <tr><td>Fleur de Cendre</td><td>Flore</td><td>Résiste à des températures extrêmes, étudiée pour ses usages en pommade.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">VII</span>Équipement spécifique</h3>
+      <ul class="plain-list">
+        <li>Microscopes portables pour relevés sur le terrain.</li>
+        <li>Kits de prélèvement et de conservation d'échantillons biologiques.</li>
+        <li>Serre mobile pour le transport de spécimens végétaux fragiles.</li>
+        <li>Cages et terrariums sécurisés pour les spécimens vivants à étudier.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">VIII</span>Collaborations externes</h3>
+      <ul class="plain-list">
+        <li>Échanges occasionnels avec les herboristes du marché de Sunagakure.</li>
+        <li>Contacts limités avec des guides nomades, sources précieuses d'observations de terrain.</li>
+      </ul>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- DIVISION DAICHI-TEN -->
+  <article class="scroll" id="division-daichiten">
+    <div class="kanji-mark">地</div>
+    <div class="rank-tag"><span>Spécialisation</span><span>02</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Géologie · Astronomie / Cartographie · Climatologie</p>
+      <h2>Division Daichi-Ten</h2>
+    </div>
+    <div class="scroll-body">
+      <div class="division-hero">
+        <div class="big-glyph">地</div>
+        <h4>Daichi-Ten — « Terre-Ciel »</h4>
+        <p>大地天 · Géologie / Astronomie / Climatologie</p>
+      </div>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">La Division Daichi-Ten étudie l'environnement du désert dans son ensemble : le sol, le sous-sol, le ciel et le climat. Elle fournit à Sunagakure les connaissances nécessaires pour anticiper les tempêtes, exploiter les ressources minières et cartographier les zones encore inexplorées.</p>
+
+      <h3 class="h"><span class="roman">I</span>Domaines couverts</h3>
+      <ul class="plain-list">
+        <li><strong>Géologie</strong> — failles, sous-sol, ressources minières, stabilité des terrains.</li>
+        <li><strong>Astronomie et cartographie</strong> — observation céleste, orientation, relevés topographiques.</li>
+        <li><strong>Climatologie</strong> — prévision des tempêtes de sable, cycles saisonniers du désert.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">II</span>Missions concrètes</h3>
+      <ul class="plain-list">
+        <li>Étude géologique et minière : failles, nappes phréatiques, gisements.</li>
+        <li>Cartographie et orientation : relevés de terrain, routes caravanières.</li>
+        <li>Prévision climatique : anticipation des tempêtes de sable.</li>
+        <li>Études sismiques : surveillance du sous-sol autour du village.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">III</span>Exemples de projets</h3>
+      <ul class="plain-list">
+        <li>Cartographie de nouvelles routes caravanières plus sûres.</li>
+        <li>Détection de nappes phréatiques souterraines.</li>
+        <li>Système d'alerte précoce aux tempêtes de sable.</li>
+        <li>Relevés astronomiques pour l'orientation nocturne des unités shinobi.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">IV</span>Profil recherché</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">Sens de l'observation, goût du terrain, rigueur dans la mesure et esprit d'exploration. Bon point d'entrée pour des personnages peu portés sur le combat mais utiles en mission.</p>
+
+      <h3 class="h"><span class="roman">V</span>Glossaire avancé</h3>
+      <table class="doc-table">
+        <thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+        <tbody>
+          <tr><td>Faille sismique</td><td>Fracture du sous-sol pouvant provoquer des secousses.</td></tr>
+          <tr><td>Strate</td><td>Couche de terrain, utile pour dater ou comprendre la formation d'une zone.</td></tr>
+          <tr><td>Méridien</td><td>Ligne de référence utilisée pour l'orientation et la cartographie.</td></tr>
+          <tr><td>Front orageux</td><td>Zone de changement climatique brutal, annonciatrice de tempête.</td></tr>
+          <tr><td>Dune mouvante</td><td>Dune dont la position évolue avec le vent, cartographie instable.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">VI</span>Zones déjà cartographiées</h3>
+      <table class="doc-table">
+        <thead><tr><th>Zone</th><th>Particularité</th></tr></thead>
+        <tbody>
+          <tr><td>Bassin de Sel Rouge</td><td>Ancienne mer asséchée, riche en ressources minérales.</td></tr>
+          <tr><td>Crête des Murmures</td><td>Zone d'activité sismique surveillée en permanence.</td></tr>
+          <tr><td>Couloir des Caravanes</td><td>Route principale reliant Suna aux avant-postes.</td></tr>
+          <tr><td>Plaine du Mirage</td><td>Zone sujette à des illusions optiques dues à la chaleur, dangereuse pour les non-initiés.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">VII</span>Équipement spécifique</h3>
+      <ul class="plain-list">
+        <li>Théodolites et sextants pour les relevés topographiques et célestes.</li>
+        <li>Sismographes portables pour la surveillance des failles.</li>
+        <li>Ballons-sondes pour l'étude des courants atmosphériques en altitude.</li>
+        <li>Cartes vierges traitées contre l'usure du sable.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">VIII</span>Collaborations externes</h3>
+      <ul class="plain-list">
+        <li>Liens réguliers avec les guides de caravane, précieuse source d'informations de terrain.</li>
+        <li>Échanges occasionnels avec des marchands nomades sur l'état des routes.</li>
+      </ul>
+
+      <p class="footnote">Note hors-jeu (OOC) — division adaptée aux personnages orientés exploration, survie en milieu hostile, cartographie ou prédiction météorologique. Se prête bien à des sessions RP « terrain » en complément du travail de laboratoire.</p>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- DIVISION KARAKURI -->
+  <article class="scroll" id="division-karakuri">
+    <div class="kanji-mark">機</div>
+    <div class="rank-tag"><span>Spécialisation</span><span>03</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Recherche & développement technologique</p>
+      <h2>Division Karakuri</h2>
+    </div>
+    <div class="scroll-body">
+      <div class="division-hero">
+        <div class="big-glyph">機</div>
+        <h4>Karakuri — « Mécanisme »</h4>
+        <p>からくり · R&D Technologique</p>
+      </div>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">La Division Karakuri conçoit et perfectionne les outils, machines et innovations technologiques du village. Elle se veut l'héritière directe du savoir-faire ancestral des marionnettistes de Sunagakure, qu'elle s'efforce de faire évoluer avec les besoins modernes du village.</p>
+
+      <h3 class="h"><span class="roman">I</span>Domaines couverts</h3>
+      <ul class="plain-list">
+        <li><strong>Ingénierie mécanique</strong> — conception de machines, d'automates et d'outils.</li>
+        <li><strong>Fuinjutsu appliqué</strong> — intégration de sceaux dans des dispositifs techniques.</li>
+        <li><strong>Science des matériaux</strong> — alliages et matériaux résistants au sable et à la chaleur.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">II</span>Missions concrètes</h3>
+      <ul class="plain-list">
+        <li>Marionnettes de combat et outils mécaniques au service des shinobi.</li>
+        <li>Fuinjutsu appliqué à la technologie (sceaux, pièges, dispositifs).</li>
+        <li>Matériaux et alliages résistants aux conditions désertiques.</li>
+        <li>Maintenance et amélioration des infrastructures techniques.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">III</span>Exemples de projets</h3>
+      <ul class="plain-list">
+        <li>Prototypes de marionnettes de nouvelle génération.</li>
+        <li>Systèmes de filtration et de récupération d'eau pour zones isolées.</li>
+        <li>Sceaux de protection pour équipements ou substances sensibles.</li>
+        <li>Outils résistants à l'érosion du sable.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">IV</span>Profil recherché</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">Ingéniosité, sens pratique, créativité technique et goût prononcé pour le bricolage ou l'artisanat. Une affinité avec le fuinjutsu ou l'art des marionnettes est un atout, sans être indispensable.</p>
+
+      <h3 class="h"><span class="roman">V</span>Glossaire avancé</h3>
+      <table class="doc-table">
+        <thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+        <tbody>
+          <tr><td>Chakra-conducteur</td><td>Matériau capable de canaliser ou transmettre le chakra dans un dispositif.</td></tr>
+          <tr><td>Articulation à sceau</td><td>Jointure mécanique intégrant un sceau pour renforcer sa résistance ou sa fonction.</td></tr>
+          <tr><td>Alliage composite</td><td>Matériau combinant plusieurs métaux ou matières pour en améliorer les propriétés.</td></tr>
+          <tr><td>Prototype bêta</td><td>Version intermédiaire d'un dispositif, testée avant validation finale.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">VI</span>Catalogue de référence</h3>
+      <table class="doc-table">
+        <thead><tr><th>Élément</th><th>Particularité</th></tr></thead>
+        <tbody>
+          <tr><td>Châssis Type-Souffle</td><td>Structure légère de marionnette, optimisée pour la rapidité.</td></tr>
+          <tr><td>Alliage Sable-Acier</td><td>Alliage résistant à la corrosion par le sable et l'humidité saline.</td></tr>
+          <tr><td>Sceau de Stockage Compact</td><td>Sceau permettant de ranger des objets volumineux dans un espace réduit.</td></tr>
+          <tr><td>Filtre Goutte-d'Or</td><td>Système de filtration d'eau miniaturisé, intégrable à un équipement de terrain.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">VII</span>Équipement spécifique</h3>
+      <ul class="plain-list">
+        <li>Forge portative pour les réparations et essais sur le terrain.</li>
+        <li>Banc d'essai sécurisé pour les prototypes instables.</li>
+        <li>Outils de précision pour le travail des articulations et mécanismes fins.</li>
+        <li>Réserve de matériaux bruts (métaux, bois traité, composants de sceaux).</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">VIII</span>Collaborations externes</h3>
+      <ul class="plain-list">
+        <li>Liens avec les artisans forgerons du village pour l'approvisionnement en matériaux.</li>
+        <li>Échanges ponctuels avec des marionnettistes indépendants reconnus pour leur expertise.</li>
+      </ul>
+
+      <p class="footnote">Note hors-jeu (OOC) — division particulièrement adaptée aux personnages créateurs de marionnettes, ingénieurs, bricoleurs ou spécialistes en fuinjutsu technique. Permet un RP orienté création d'objets, d'armes ou de gadgets, ainsi que des intrigues de vol ou de sabotage de prototypes.</p>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- RECOMPENSES -->
+  <article class="scroll" id="recompenses">
+    <div class="kanji-mark">賞</div>
+    <div class="rank-tag"><span>Divers</span><span>01</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Rubans, médailles et distinctions de la Brigade</p>
+      <h2>Système de récompenses internes</h2>
+    </div>
+    <div class="scroll-body">
+      <h3 class="h"><span class="roman">I</span>Principe général</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">Au-delà des grades hiérarchiques, la Brigade reconnaît les réussites individuelles par un système de distinctions honorifiques : des rubans propres à chaque domaine d'expertise, et des distinctions transversales pour les contributions exceptionnelles. Ces récompenses n'accordent aucune autorité supplémentaire, mais témoignent du savoir-faire reconnu d'un membre.</p>
+
+      <h3 class="h"><span class="roman">II</span>Rubans — Division Seimei</h3>
+      <div class="ribbon-grid">
+        <div class="ribbon"><span class="swatch" style="background:#5c7a4a;"></span><span class="t"><b>Ruban du Botaniste — vert</b><span>Réussite d'une expérience botanique notable : nouvelle espèce, hybridation, remède à base de plante.</span></span></div>
+        <div class="ribbon"><span class="swatch" style="background:#4a6b7a;"></span><span class="t"><b>Ruban du Biologiste — bleu</b><span>Étude approfondie d'un organisme menant à une avancée reconnue.</span></span></div>
+        <div class="ribbon"><span class="swatch" style="background:#6a5a8a;"></span><span class="t"><b>Ruban du Chimiste — violet</b><span>Synthèse réussie d'un composé notable : antidote, poison, ou substance inédite.</span></span></div>
+      </div>
+
+      <h3 class="h"><span class="roman">III</span>Rubans — Division Daichi-Ten</h3>
+      <div class="ribbon-grid">
+        <div class="ribbon"><span class="swatch" style="background:#8a6a4a;"></span><span class="t"><b>Ruban du Géologue — brun</b><span>Découverte géologique significative : faille, gisement, nappe phréatique.</span></span></div>
+        <div class="ribbon"><span class="swatch" style="background:#a8a8a8;"></span><span class="t"><b>Ruban de l'Astronome-Cartographe — argenté</b><span>Carte ou relevé céleste reconnu pour sa précision et son utilité.</span></span></div>
+        <div class="ribbon"><span class="swatch" style="background:#7a8a9a;"></span><span class="t"><b>Ruban du Climatologue — gris-bleu</b><span>Prévision ou alerte ayant permis d'éviter un incident lié au climat.</span></span></div>
+      </div>
+
+      <h3 class="h"><span class="roman">IV</span>Rubans — Division Karakuri</h3>
+      <div class="ribbon-grid">
+        <div class="ribbon"><span class="swatch" style="background:#c9a13a;"></span><span class="t"><b>Ruban du Mécanicien — doré</b><span>Aboutissement d'un prototype fonctionnel validé par la division.</span></span></div>
+        <div class="ribbon"><span class="swatch" style="background:#a8402f;"></span><span class="t"><b>Ruban du Sceau — rouge</b><span>Innovation notable en fuinjutsu appliqué à un dispositif technique.</span></span></div>
+        <div class="ribbon"><span class="swatch" style="background:#8c6d42;"></span><span class="t"><b>Ruban du Métallurgiste — bronze</b><span>Découverte ou élaboration d'un nouvel alliage ou matériau utile.</span></span></div>
+      </div>
+
+      <h3 class="h"><span class="roman">V</span>Distinctions transversales</h3>
+      <table class="doc-table">
+        <thead><tr><th>Distinction</th><th>Condition d'obtention</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Mention Spéciale de la Co-Gérance</strong></td><td>Reconnaissance ponctuelle d'un acte ou d'une découverte remarquable, toutes divisions confondues.</td></tr>
+          <tr><td><strong>Médaille du Mérite Scientifique</strong></td><td>Contribution majeure et durable reconnue officiellement par la co-gérance.</td></tr>
+          <tr><td><strong>Ordre du Sable Doré</strong></td><td>Plus haute distinction de la Brigade, accordée exceptionnellement pour un service déterminant pour Sunagakure.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">VI</span>Processus d'attribution</h3>
+      <ol class="steps">
+        <li>Proposition par un responsable de division, ou par le membre lui-même.</li>
+        <li>Évaluation de la réalité et de la portée de l'accomplissement.</li>
+        <li>Validation par le responsable concerné (rubans) ou la co-gérance (distinctions transversales).</li>
+        <li>Remise officielle lors d'une cérémonie ou d'un rapport interne.</li>
+      </ol>
+
+      <h3 class="h"><span class="roman">VII</span>Port et affichage</h3>
+      <ul class="plain-list">
+        <li>Les rubans se portent généralement sur le col ou la poche de la blouse de laboratoire.</li>
+        <li>Les distinctions transversales peuvent être affichées sur un insigne ou une épingle dédiée.</li>
+        <li>Chaque distinction est consignée dans le dossier officiel du membre.</li>
+      </ul>
+
+      <p class="footnote">Ce système de rubans est purement honorifique et sera amené à être retravaillé au besoin pour lui donner un réel impact.</p>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- REPARTITION ESPECES -->
+  <article class="scroll" id="repartition-especes">
+    <div class="kanji-mark">獣</div>
+    <div class="rank-tag"><span>Faune & Flore</span><span>01</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Guide de catalogage à l'usage de la Division Seimei</p>
+      <h2>Méthode de répartition des espèces</h2>
+    </div>
+    <div class="scroll-body">
+      <h3 class="h"><span class="roman">I</span>Objectif</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">Ce guide vise à standardiser l'enregistrement de toute espèce, faune, flore ou anomalie biologique découverte par les membres de la Brigade, afin de constituer des archives cohérentes et exploitables par tous.</p>
+
+      <h3 class="h"><span class="roman">II</span>Système de classification</h3>
+      <ul class="plain-list">
+        <li><strong>Catégorie</strong> — Faune, Flore, ou Anomalie biologique.</li>
+        <li><strong>Origine géographique</strong> — lieu précis ou zone approximative de la découverte.</li>
+        <li><strong>Niveau de menace</strong> — classification de E à S (voir Classification des Menaces).</li>
+        <li><strong>Statut de la fiche</strong> — Répertoriée, En étude, ou Classée (accès restreint).</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">III</span>Structure d'une fiche d'espèce</h3>
+      <table class="doc-table">
+        <thead><tr><th>Champ</th><th>Contenu attendu</th></tr></thead>
+        <tbody>
+          <tr><td>Nom commun / Code interne</td><td>Nom usuel donné à l'espèce, ou code provisoire si non identifiée</td></tr>
+          <tr><td>Catégorie</td><td>Faune / Flore / Anomalie</td></tr>
+          <tr><td>Description physique</td><td>Apparence, taille, signes distinctifs</td></tr>
+          <tr><td>Habitat</td><td>Zone et conditions de vie observées</td></tr>
+          <tr><td>Comportement</td><td>Habitudes, réactions face à l'humain, dangerosité observée</td></tr>
+          <tr><td>Niveau de menace</td><td>Rang de E à S</td></tr>
+          <tr><td>Usages potentiels</td><td>Médical, offensif, matériel, ou aucun usage identifié</td></tr>
+          <tr><td>Statut de la fiche</td><td>Répertoriée / En étude / Classée</td></tr>
+          <tr><td>Chercheur référent</td><td>Nom du membre ayant établi ou validé la fiche</td></tr>
+          <tr><td>Date de découverte</td><td>Date ou période de la première observation</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">IV</span>Procédure d'enregistrement</h3>
+      <ol class="steps">
+        <li>Première observation sur le terrain et description sommaire immédiate.</li>
+        <li>Collecte d'un échantillon si cela est possible et sans danger.</li>
+        <li>Rédaction de la fiche complète une fois de retour en laboratoire.</li>
+        <li>Validation par un scientifique Senior ou de la Division Seimei.</li>
+        <li>Classement dans les archives, sous le statut approprié.</li>
+      </ol>
+
+      <h3 class="h"><span class="roman">V</span>Cas particuliers</h3>
+      <ul class="plain-list">
+        <li>Espèce déjà connue sous un autre nom : vérifier l'absence de doublon avant de créer une nouvelle fiche.</li>
+        <li>Espèce dangereuse : appliquer la classification des menaces avant toute manipulation supplémentaire.</li>
+        <li>Espèce liée au chakra ou à un phénomène inexpliqué : signalement obligatoire à la co-gérance avant toute publication.</li>
+      </ul>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- DATABOOK MEDICAL -->
+  <article class="scroll" id="databook-medical">
+    <div class="kanji-mark">薬</div>
+    <div class="rank-tag"><span>Faune & Flore</span><span>02</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Répertoire des plantes médicinales et toxiques — Division Seimei</p>
+      <h2>Databook médical</h2>
+    </div>
+    <div class="scroll-body">
+      <blockquote class="quote">Le contrôle du chakra médical reste la clé pour exploiter pleinement ces plantes. Certaines réactions restent instables : des tests supplémentaires sont nécessaires avant tout usage en mission.
+        <cite>Note de la Division Seimei</cite>
+      </blockquote>
+
+      <h3 class="h"><span class="roman">I</span>Niveaux de danger</h3>
+      <p style="font-size:13.5px; line-height:2; margin:0 0 26px;">
+        <span class="danger-badge dg-faible">Faible</span> Sans risque ou effets mineurs. &nbsp;
+        <span class="danger-badge dg-moyen">Moyen</span> Utilisation possible avec précaution. &nbsp;
+        <span class="danger-badge dg-eleve">Élevé</span> Effets puissants, risques importants. &nbsp;
+        <span class="danger-badge dg-tres-eleve">Très élevé</span> Très dangereux, peut causer des dommages graves. &nbsp;
+        <span class="danger-badge dg-mortel">Mortel</span> Usage interdit sans supervision. Peut être fatal.
+      </p>
+
+      <h3 class="h"><span class="roman">II</span>Plantes séchées</h3>
+      <p class="flore-table-note">Plantes récoltées puis séchées afin de conserver leurs propriétés sur le long terme.</p>
+      <table class="doc-table">
+        <thead><tr><th>Plante</th><th>Effet / Utilisation</th><th>Méthode</th></tr></thead>
+        <tbody>
+          <tr><td>Feuille de Reikon</td><td>Anesthésiant léger, réduit la douleur.</td><td>Infusion, Application</td></tr>
+          <tr><td>Fleur de Kabi</td><td>Accélère la cicatrisation, pansements médicaux.</td><td>Infusion, Application</td></tr>
+          <tr><td>Racine de Shikon</td><td>Antidote universel léger, neutralise les poisons faibles.</td><td>Infusion, Application</td></tr>
+          <tr><td>Herbe Noire</td><td>Toxique — poison.</td><td>Injection, Pilule</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">III</span>Plantes désertiques (Suna)</h3>
+      <p class="flore-table-note">Plantes adaptées aux environnements extrêmes du désert.</p>
+      <table class="doc-table">
+        <thead><tr><th>Plante</th><th>Effet / Utilisation</th><th>Méthode</th></tr></thead>
+        <tbody>
+          <tr><td>Cactus de Suna</td><td>Hydratation + récupération, missions longues.</td><td>Infusion</td></tr>
+          <tr><td>Fleur de Sable Rouge</td><td>Boost de chakra temporaire, combat.</td><td>Infusion</td></tr>
+          <tr><td>Racine d'Akara</td><td>Stabilise les blessures internes, urgence médicale.</td><td>Injection, Application</td></tr>
+          <tr><td>Gura Épineuse</td><td>Paralysie lente, poison stratégique.</td><td>Injection, Pilule</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">IV</span>Plantes marécageuses</h3>
+      <p class="flore-table-note">Plantes trouvées dans les zones humides, souvent dangereuses.</p>
+      <table class="doc-table">
+        <thead><tr><th>Plante</th><th>Effet / Utilisation</th><th>Méthode</th></tr></thead>
+        <tbody>
+          <tr><td>Mousse de Numa</td><td>Antiseptique puissant, nettoyage des plaies.</td><td>Infusion, Application</td></tr>
+          <tr><td>Fleur d'Ura</td><td>Hallucinations, désorientation ennemie.</td><td>Infusion, Application</td></tr>
+          <tr><td>Algue Noire</td><td>Ralentit le rythme cardiaque, contrôle vital.</td><td>Infusion, Pilule</td></tr>
+          <tr><td>Champignon Violet</td><td>Hallucinations + paralysie ; poison / anesthésiant (micro-dose).</td><td>Injection, Pilule</td></tr>
+          <tr><td>Champignon Brumeux</td><td>Poison respiratoire, mort rapide.</td><td>Infusion, Application</td></tr>
+          <tr><td>Herbe Médicale de Konoha</td><td>Accélère la cicatrisation, base des soins ninja.</td><td>Infusion, Application</td></tr>
+          <tr><td>Racine de Ginseng Ninja</td><td>Restaure énergie et endurance, récupération après combat.</td><td>Infusion, Application</td></tr>
+          <tr><td>Fleur de Genjutsu</td><td>Amplifie les illusions, support genjutsu.</td><td>Infusion, Application</td></tr>
+          <tr><td>Feuille de Chakra</td><td>Réagit au chakra, entraînement ninja.</td><td>Application</td></tr>
+          <tr><td>Champignon Paralysant</td><td>Bloque les mouvements, capture ennemie.</td><td>Injection, Pilule</td></tr>
+          <tr><td>Algue Purificatrice</td><td>Neutralise les toxines, antidote naturel.</td><td>Infusion</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">V</span>Plantes médicales rares</h3>
+      <p class="flore-table-note">Plantes rares, souvent protégées ou difficiles d'accès.</p>
+      <table class="doc-table">
+        <thead><tr><th>Plante</th><th>Effet / Utilisation</th><th>Méthode</th></tr></thead>
+        <tbody>
+          <tr><td>Herbe de Vie (Seimei)</td><td>Régénération rapide, blessures graves.</td><td>Infusion, Application</td></tr>
+          <tr><td>Fleur de Chakra Bleu</td><td>Restaure le chakra, ninjas médicaux.</td><td>Infusion, Application</td></tr>
+          <tr><td>Racine Blanche Sacrée</td><td>Purge les poisons, cas critiques.</td><td>Injection, Pilule</td></tr>
+          <tr><td>Arbre de Vie</td><td>Régénération extrême, soins vitaux.</td><td>Infusion, Application</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">VI</span>Autres plantes courantes (univers ninja)</h3>
+      <table class="doc-table">
+        <thead><tr><th>Plante</th><th>Effet / Utilisation</th><th>Méthode</th></tr></thead>
+        <tbody>
+          <tr><td>Herbe Médicale de Konoha</td><td>Soins basiques, cicatrisant léger.</td><td>Infusion, Application</td></tr>
+          <tr><td>Baie Énergétique</td><td>Restaure l'endurance, combat prolongé.</td><td>Infusion</td></tr>
+          <tr><td>Pétale de Lotus</td><td>Calme l'esprit, réduit le stress.</td><td>Infusion</td></tr>
+          <tr><td>Fruit de Chakra</td><td>Restaure le chakra, énergie rapide.</td><td>Infusion</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="h"><span class="roman">VII</span>Méthodes de préparation</h3>
+      <ul class="plain-list">
+        <li><strong>Infusion</strong> — plante bouillie dans l'eau pour en extraire les propriétés (boisson médicinale).</li>
+        <li><strong>Application directe</strong> — écrasée ou réduite en pâte, appliquée directement sur la peau ou la plaie.</li>
+        <li><strong>Injection chakra</strong> — extrait purifié injecté dans le corps avec le contrôle du chakra.</li>
+        <li><strong>Pilule ninja</strong> — plante transformée en pilule pour un effet rapide et contrôlé.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">VIII</span>Conservation</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">Conserver les plantes dans des contenants scellés, à l'abri de la lumière, de l'humidité et du chakra résiduel. Certaines plantes perdent leur efficacité si elles ne sont pas stockées correctement.</p>
+
+      <p class="footnote">Rappel important — la manipulation des plantes médicales ou toxiques exige une grande maîtrise du chakra médical et de solides connaissances médicales. Toute erreur peut être fatale pour l'utilisateur ou la cible. Toujours tester et analyser avant utilisation.</p>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- HISTORIQUE -->
+  <article class="scroll" id="historique">
+    <div class="kanji-mark">史</div>
+    <div class="rank-tag"><span>Documents tiers</span><span>01</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Service de Recherche, Développement et Innovation du Village Caché du Sable</p>
+      <h2>Historique & organisation</h2>
+    </div>
+    <div class="scroll-body">
+      <h3 class="h"><span class="roman">I</span>Historique</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 20px;">La Brigade Scientifique de Sunagakure a été fondée par le premier chef du clan Shirogane, convaincu que la survie et la prospérité du village du sable dépendraient un jour autant du savoir que de la force des shinobi. Pendant des années, il a rassemblé chercheurs, ingénieurs et érudits venus des quatre coins du village pour bâtir un véritable pôle scientifique au service de Sunagakure.</p>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">Après son retrait progressif des affaires courantes, la gérance de la Brigade est passée de génération en génération au clan Shirogane. Aujourd'hui, Soraku Shirogane, frère de la chef de clan actuelle Hinako Shirogane, a été chargé de poursuivre cet héritage, de le moderniser et d'ouvrir la Brigade à une nouvelle génération de talents.</p>
+
+      <h3 class="h"><span class="roman">II</span>Mission de la Brigade</h3>
+      <ul class="plain-list">
+        <li>Soutenir les forces shinobi et la population civile de Sunagakure par une recherche appliquée et utile.</li>
+        <li>Développer des solutions adaptées aux contraintes uniques du désert : rareté de l'eau, chaleur, tempêtes de sable, isolement.</li>
+        <li>Repérer, former et encadrer les talents scientifiques du village, qu'ils soient shinobi ou civils.</li>
+        <li>Garantir un cadre éthique et sécurisé à toutes les recherches menées sous bannière de Suna.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">III</span>Organisation générale</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">La Brigade est placée sous la co-gérance de Soraku Shirogane. Elle s'organise autour de trois grandes divisions, chacune couvrant un champ de recherche complémentaire, coordonnées par la co-gérance pour les projets transversaux : <strong>Seimei</strong> — Vie, <strong>Daichi-Ten</strong> — Terre-Ciel, <strong>Karakuri</strong> — Mécanisme.</p>
+
+      <h3 class="h"><span class="roman">IV</span>Valeurs de la Brigade</h3>
+      <ul class="plain-list">
+        <li><strong>Rigueur</strong> — toute recherche repose sur la méthode et la vérification.</li>
+        <li><strong>Innovation</strong> — le désert impose de réinventer sans cesse les solutions.</li>
+        <li><strong>Loyauté</strong> — le savoir produit sert avant tout Sunagakure et ses habitants.</li>
+        <li><strong>Transmission</strong> — chaque découverte doit pouvoir profiter aux générations futures.</li>
+      </ul>
+
+      <blockquote class="quote">« Du sable, nous tirons la vie ; du savoir, nous forgeons l'avenir. »<cite>Devise de la Brigade Scientifique de Sunagakure</cite></blockquote>
+
+      <p class="footnote">Si une information vient à manquer, merci d'en informer Soraku Shirogane pour une correction des parchemins mis à disposition.</p>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- RELATIONS VILLAGE -->
+  <article class="scroll" id="relations-village">
+    <div class="kanji-mark">里</div>
+    <div class="rank-tag"><span>Documents tiers</span><span>02</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Place de la Brigade Scientifique dans l'écosystème de Sunagakure</p>
+      <h2>Relations avec le reste du village</h2>
+    </div>
+    <div class="scroll-body">
+      <h3 class="h"><span class="roman">I</span>Vue d'ensemble</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px;">La Brigade Scientifique n'agit pas en vase clos : elle collabore régulièrement avec d'autres institutions du village. Ce document clarifie qui peut solliciter la Brigade, pour quoi, et selon quelle procédure.</p>
+
+      <h3 class="h"><span class="roman">II</span>Le Kazekage et l'administration</h3>
+      <ul class="plain-list">
+        <li>Peut commander directement un projet de recherche prioritaire à la gérance.</li>
+        <li>La Brigade transmet des rapports réguliers sur ses avancées majeures et ses menaces de rang A ou S.</li>
+        <li>Toute collaboration avec une entité extérieure au village doit recevoir l'aval du Kazekage.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">III</span>Hôpital de Sunagakure</h3>
+      <ul class="plain-list">
+        <li>Collaboration étroite avec la Division Seimei sur les soins, antidotes et recherches médicales.</li>
+        <li>Échange de cas cliniques pouvant nourrir la recherche, dans le respect de la confidentialité des patients.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">IV</span>Forces shinobi et forces spéciales</h3>
+      <ul class="plain-list">
+        <li>Peuvent solliciter la Brigade pour des analyses de terrain ou une expertise technique avant mission.</li>
+        <li>Informées en priorité de toute menace de rang A ou S.</li>
+        <li>La Brigade peut, à l'inverse, demander un soutien armé pour sécuriser une mission de terrain à risque.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">V</span>Marché et artisans</h3>
+      <ul class="plain-list">
+        <li>Approvisionnement régulier en matériaux, plantes ou matières premières via les marchands locaux.</li>
+        <li>Collaboration ponctuelle avec les forgerons pour la Division Karakuri.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">VI</span>Caravanes et voyageurs</h3>
+      <ul class="plain-list">
+        <li>Source précieuse d'informations de terrain pour la Division Daichi-Ten.</li>
+        <li>Échanges occasionnels avec des herboristes ou guides nomades pour la Division Seimei.</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">VII</span>Qui peut solliciter la Brigade ?</h3>
+      <table class="doc-table">
+        <thead><tr><th>Demandeur</th><th>Type de demande</th><th>Validation requise</th></tr></thead>
+        <tbody>
+          <tr><td>Kazekage</td><td>Projet prioritaire, réquisition de moyens</td><td>Co-gérance</td></tr>
+          <tr><td>Hôpital</td><td>Recherche médicale conjointe, antidote urgent</td><td>Responsable Division Seimei</td></tr>
+          <tr><td>Forces shinobi / spéciales</td><td>Analyse de terrain, expertise avant mission</td><td>Responsable de division concernée</td></tr>
+          <tr><td>Marchands / artisans</td><td>Échange de ressources ou de matériaux</td><td>Responsable de division concernée</td></tr>
+          <tr><td>Particulier / civil</td><td>Demande ponctuelle (consultation, expertise)</td><td>Co-gérance, selon la nature de la demande</td></tr>
+        </tbody>
+      </table>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+  <!-- RAPPORT INCIDENT -->
+  <article class="scroll" id="rapport-incident">
+    <div class="kanji-mark">報</div>
+    <div class="rank-tag"><span>Documents tiers</span><span>03</span></div>
+    <div class="scroll-head">
+      <p class="eyebrow">Brigade Scientifique de Sunagakure</p>
+      <h2>Modèle de rapport d'incident</h2>
+    </div>
+    <div class="scroll-body">
+      <h3 class="h"><span class="roman">I</span>Informations générales</h3>
+      <ul class="plain-list">
+        <li>Date et heure de l'incident</li>
+        <li>Lieu (division / zone précise)</li>
+        <li>Rédigé par</li>
+        <li>Témoins présents</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">II</span>Description des faits</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px; font-style:italic; color:var(--ink-soft);">Décrivez précisément ce qui s'est passé, dans l'ordre chronologique — déroulement complet des évènements.</p>
+
+      <h3 class="h"><span class="roman">III</span>Classification de la menace</h3>
+      <p style="font-size:14px; line-height:1.6; margin:0 0 24px; font-style:italic; color:var(--ink-soft);">Rang attribué (E à S) et justification — voir Classification des Menaces.</p>
+
+      <h3 class="h"><span class="roman">IV</span>Mesures prises immédiatement</h3>
+      <ul class="plain-list">
+        <li>Mesures</li>
+        <li>Conséquences</li>
+        <li>Blessés / victimes</li>
+        <li>Dommages matériels</li>
+        <li>Pertes de recherche ou de spécimens</li>
+      </ul>
+
+      <h3 class="h"><span class="roman">V</span>Suivi et validation</h3>
+      <ul class="plain-list">
+        <li>Suivi recommandé proposé</li>
+        <li>Visa du Responsable de division</li>
+        <li>Visa de la gérance (obligatoire à partir du rang B)</li>
+      </ul>
+
+      <p class="footnote">Ce modèle peut être dupliqué autant de fois que nécessaire et conservé dans les archives de la Brigade.</p>
+      <a class="back-top" href="#archives">↑ Retour aux archives</a>
+    </div>
+  </article>
+
+</div>
+
+<footer class="site-foot">
+  <p class="motto">« Du sable, nous tirons la vie ; du savoir, nous forgeons l'avenir. »</p>
+  <p class="small">Brigade Scientifique de Sunagakure — Parchemins d'archive</p>
+</footer>
+
+</body>
+</html>
